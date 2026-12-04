@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CookieSettingsLink } from "@/components/analytics/CookieSettingsLink";
 
 export default function Footer() {
   return (
@@ -110,6 +111,10 @@ export default function Footer() {
             >
               Privacy Policy
             </Link>
+            <span aria-hidden style={{ color: "rgba(255,255,255,0.18)" }}>|</span>
+            <span style={{ color: "rgba(255,255,255,0.45)" }}>
+              <CookieSettingsLink />
+            </span>
           </p>
         </div>
       </div>

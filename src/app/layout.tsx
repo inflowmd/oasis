@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Outfit, Playfair_Display, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
+import { ConsentGA4 } from "@/components/analytics/ConsentGA4";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -64,7 +65,10 @@ export default function RootLayout({
       lang="en"
       className={`${outfit.variable} ${playfair.variable} ${cormorant.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        <ConsentGA4 />
+      </body>
     </html>
   );
 }

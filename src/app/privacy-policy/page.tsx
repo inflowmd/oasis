@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { CookieSettingsLink } from "@/components/analytics/CookieSettingsLink";
 
 const TITLE = "Privacy Policy | Oasis Vein & Vitality";
 const DESCRIPTION =
@@ -72,6 +73,19 @@ export default function PrivacyPolicyPage() {
               rent this information to anyone. We will use your information to respond to you, regarding the reason
               you contacted us. Unless you ask us not to, we may contact you via email in the future to tell you about
               specials, new products or services, or changes to this privacy policy.
+            </p>
+
+            <h2 className="fd" style={h2Style}>Website Analytics</h2>
+            <p>
+              If you allow it in our cookie banner, we use Google Analytics to count visits to our public pages.
+              Google Analytics sets cookies so repeat visits can be told apart. It is not used on our contact form,
+              payment plan or medical treatment pages, and it does not receive anything you enter in a form. If you
+              decline, or your browser sends a Global Privacy Control signal, Google Analytics does not load. You can
+              change your choice at any time with the{" "}
+              <span style={{ color: "var(--gold)", textDecoration: "underline" }}>
+                <CookieSettingsLink />
+              </span>{" "}
+              link at the bottom of every page.
             </p>
 
             <h2 className="fd" style={h2Style}>Your Access to and Control Over Information</h2>
