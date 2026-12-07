@@ -35,6 +35,8 @@ export const GA4_SITE_CONFIG: Ga4SiteConfig = {
 
   // Always excluded (prefix match; beats the allowlist).
   deny: [
+    // Legal pages (privacy policy, terms): not counted
+    "/terms-of-use",
     // Forms and payment hand-offs
     "/contact", // embeds the Cognito contact / new-patient form
     "/payment-plans", // embeds the Cherry financing application widget
