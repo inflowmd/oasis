@@ -31,6 +31,7 @@ const entries: Entry[] = [
   { path: "/contact", priority: 0.7, changeFrequency: "monthly" },
   { path: "/payment-plans", priority: 0.5, changeFrequency: "monthly" },
   { path: "/privacy-policy", priority: 0.3, changeFrequency: "monthly" },
+  { path: "/terms-of-use", priority: 0.3, changeFrequency: "monthly" },
   { path: "/accessibility-statement", priority: 0.3, changeFrequency: "monthly" },
 ];
 

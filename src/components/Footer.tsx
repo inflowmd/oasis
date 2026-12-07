@@ -112,6 +112,13 @@ export default function Footer() {
               Privacy Policy
             </Link>
             <span aria-hidden style={{ color: "rgba(255,255,255,0.18)" }}>|</span>
+            <Link
+              href="/terms-of-use"
+              style={{ color: "rgba(255,255,255,0.45)", transition: "color 0.3s" }}
+            >
+              Terms of Use
+            </Link>
+            <span aria-hidden style={{ color: "rgba(255,255,255,0.18)" }}>|</span>
             <span style={{ color: "rgba(255,255,255,0.45)" }}>
               <CookieSettingsLink />
             </span>

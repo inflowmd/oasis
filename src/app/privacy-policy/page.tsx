@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -15,6 +16,14 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESCRIPTION, url: "/privacy-policy" },
   twitter: { title: TITLE, description: DESCRIPTION },
 };
+
+// Text-messages section values: practice name and phone as the site footer
+// publishes them (no legal entity name is stated in this repo).
+const PRACTICE = "Oasis Vein & Vitality";
+const PHONE = "480-720-7044";
+const PHONE_TEL = "4807207044";
+
+const pStyle: React.CSSProperties = { marginBottom: 16 };
 
 const h2Style: React.CSSProperties = {
   fontSize: "clamp(22px,2.2vw,28px)",
@@ -109,6 +118,62 @@ export default function PrivacyPolicyPage() {
               need the information to perform a specific job are granted access to personally identifiable
               information. The computers/servers in which we store personally identifiable information are kept in a
               secure environment.
+            </p>
+
+            <h2 id="text-messages" className="fd" style={h2Style}>Text Messages</h2>
+            <p style={pStyle}>
+              This section applies if you opt in to text messages from {PRACTICE}. Opting in is optional.
+              Informational messages and promotional messages are separate choices, and you can agree to one without
+              the other.
+            </p>
+            <p style={pStyle}>
+              <strong>What we may send.</strong> Informational messages are about appointments you have booked or
+              asked about, and replies to messages you send us. Promotional messages are occasional news and offers
+              about our services, and you receive them only if you opt in to them separately.
+            </p>
+            <p style={pStyle}>
+              <strong>Consent.</strong> By providing your number and opting in, you consent to receive automated
+              informational messages, and, if you also opt in to them, automated promotional messages from {PRACTICE}.
+            </p>
+            <p style={pStyle}>
+              <strong>No sharing of your opt-in.</strong> Text messaging originator opt-in data and consent will not
+              be shared with any third parties, excluding aggregators and providers of the text message services.
+            </p>
+            <p style={pStyle}>
+              <strong>Opting out.</strong> You can cancel the SMS service at any time. Just text &ldquo;STOP&rdquo; to
+              our number, or reply &ldquo;STOP&rdquo; to any message from us. We will send a confirmation message to
+              acknowledge your request, and you will receive no further text messages from us unless you opt in again.
+            </p>
+            <p style={pStyle}>
+              <strong>Help.</strong> Reply HELP for assistance, or call the practice at{" "}
+              <a href={`tel:${PHONE_TEL}`} style={{ color: "var(--gold)" }}>
+                {PHONE}
+              </a>
+              .
+            </p>
+            <p style={pStyle}>Message and data rates may apply. Message frequency varies.</p>
+            <p style={pStyle}>
+              <strong>How your information is kept.</strong> We keep your mobile number and a record of the choices
+              you made, with the date of each, so that we can honor them. We use that record only to send the messages
+              you chose and to respect an opt-out, and it is available only to the practice and to the providers that
+              deliver our text messages. Text messages are not a secure channel, so please do not send medical details
+              by text.
+            </p>
+            <p style={pStyle}>
+              <strong>Deleting your information.</strong> To ask us to delete your text-messaging information, call
+              the practice at{" "}
+              <a href={`tel:${PHONE_TEL}`} style={{ color: "var(--gold)" }}>
+                {PHONE}
+              </a>{" "}
+              and ask for the practice manager. We will delete it where the law allows, keeping only what we need to
+              make sure you are not texted again after opting out.
+            </p>
+            <p>
+              Our{" "}
+              <Link href="/terms-of-use" style={{ color: "var(--gold)", textDecoration: "underline" }}>
+                Terms of Use
+              </Link>{" "}
+              describe the text messaging program.
             </p>
 
             <h2 className="fd" style={h2Style}>Updates</h2>
