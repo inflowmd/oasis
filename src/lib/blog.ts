@@ -29,7 +29,7 @@ export const posts: BlogPost[] = [
     readTime: "5 min read",
     cover: {
       src: "/doctor-patient-conversation-preventive-cardiology.jpg",
-      alt: "Doctor and patient talking during a consultation",
+      alt: "Couple jogging outdoors together",
     },
     body: [
       { type: "p", text: "You notice a few thin red lines on your calf, or a bluish vein behind your knee that seems a little more raised than it used to be. Is it just cosmetic, or is your body telling you something? Spider veins and varicose veins often get lumped together, but they are not the same thing. Knowing the difference can help you decide whether it\u2019s simply a matter of appearance or worth a closer look." },
