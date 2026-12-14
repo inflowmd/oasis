@@ -1,3 +1,7 @@
+export type Block =
+  | { type: "p" | "h2" | "h3" | "pull" | "note"; text: string }
+  | { type: "ul" | "ol"; items: string[] };
+
 export type BlogPost = {
   slug: string;
   title: string;
@@ -6,19 +10,116 @@ export type BlogPost = {
   date: string;
   author: string;
   readTime: string;
-  body: { type: "p" | "h2" | "h3" | "pull"; text: string }[];
+  cover: { src: string; alt: string };
+  body: Block[];
 };
 
-export const categories = [
-  "All",
-  "Cardiovascular",
-  "Longevity Science",
-  "Diagnostics",
-  "Hormones & Metabolism",
-  "Lifestyle",
-] as const;
+// Text in blocks may use **bold** and [link text](/path) only.
 
+// Published posts. Only add a post here once the practice has approved it.
 export const posts: BlogPost[] = [
+  {
+    slug: "spider-veins-vs-varicose-veins",
+    title: "Spider Veins vs. Varicose Veins: What\u2019s the Difference?",
+    excerpt:
+      "They often get lumped together, but they are not the same thing. How to tell them apart, why the difference matters, and when it\u2019s worth having your legs checked.",
+    category: "Vein Care",
+    date: "December 2026",
+    author: "Dr. Steven Mehta",
+    readTime: "5 min read",
+    cover: {
+      src: "/doctor-patient-conversation-preventive-cardiology.jpg",
+      alt: "Doctor and patient talking during a consultation",
+    },
+    body: [
+      { type: "p", text: "You notice a few thin red lines on your calf, or a bluish vein behind your knee that seems a little more raised than it used to be. Is it just cosmetic, or is your body telling you something? Spider veins and varicose veins often get lumped together, but they are not the same thing. Knowing the difference can help you decide whether it\u2019s simply a matter of appearance or worth a closer look." },
+      { type: "h2", text: "What spider veins look like" },
+      { type: "p", text: "Spider veins are small, thin veins that sit right at the surface of the skin. They often show up as fine red, blue or purple lines, or as little web-like or branching clusters. They are much smaller than varicose veins, usually less than a millimeter wide, and they lie flat rather than bulging. They are most common on the legs and face, though they can appear elsewhere. (Cleveland Clinic)" },
+      { type: "p", text: "For most people, spider veins don\u2019t hurt. Cleveland Clinic notes that they are generally harmless and often purely cosmetic. Once in a while they can cause burning, itching or cramping, and that is a good reason to mention them to a doctor." },
+      { type: "h2", text: "What varicose veins look like" },
+      { type: "p", text: "Varicose veins are larger, enlarged veins that can look twisted, ropey or bumpy under the skin. They are usually wider than 3 millimeters and may appear blue, green or purple. They most often form on the legs, ankles and feet. (Cleveland Clinic)" },
+      { type: "p", text: "Inside your leg veins are tiny one-way valves that help blood travel back up toward your heart. When those valves become weak or damaged, blood can flow backward and pool, which causes the vein to stretch and twist. (Mayo Clinic)" },
+      { type: "h2", text: "Why the difference matters" },
+      { type: "p", text: "The main difference isn\u2019t just size. It\u2019s what may be going on underneath." },
+      { type: "p", text: "Varicose veins don\u2019t always cause symptoms, but when they do, people often describe:" },
+      { type: "ul", items: [
+        "An achy, heavy or tired feeling in the legs",
+        "Swelling in the legs, ankles or feet",
+        "Itching or burning around the vein",
+        "Skin discoloration near the ankles",
+      ] },
+      { type: "p", text: "(Mayo Clinic, Society for Vascular Surgery)" },
+      { type: "p", text: "Varicose veins can sometimes be an early sign of chronic venous insufficiency, a condition in which the leg veins have trouble moving blood back to the heart and which can get worse over time. (Cleveland Clinic) Complications are uncommon, but painful sores can form on the skin near varicose veins, mostly around the ankles. (Mayo Clinic)" },
+      { type: "p", text: "It\u2019s also common to have both. Spider veins and varicose veins share some of the same risk factors, such as family history, pregnancy, hormonal changes and long hours of sitting or standing, and having one can be a sign you may develop the other. (Cleveland Clinic)" },
+      { type: "h2", text: "When to get your legs checked" },
+      { type: "p", text: "Consider a vein evaluation if:" },
+      { type: "ul", items: [
+        "Your veins ache, throb, itch or feel heavy",
+        "Your legs or ankles swell often",
+        "The skin near your ankles is changing color",
+        "Self-care, like raising your legs and changing position often, hasn\u2019t helped",
+        "You simply don\u2019t like how your veins look",
+      ] },
+      { type: "p", text: "That last one counts. Cleveland Clinic notes that being bothered by how your veins look is a good enough reason to talk to your doctor." },
+      { type: "note", text: "If you have an open sore on your leg or ankle, or a vein that is bleeding, contact a healthcare provider promptly. For heavy bleeding, **call 911**." },
+      { type: "p", text: "At Oasis Vein & Vitality, a vein evaluation starts with a conversation about your symptoms and health history. Dr. Steven Mehta then uses an in-office ultrasound to look at blood flow in your leg veins and find any valves that aren\u2019t working as they should. We\u2019re often able to do this ultrasound the same day, so you can talk through your results and options right away." },
+      { type: "h2", text: "How each one is treated" },
+      { type: "p", text: "Treatment depends on what the evaluation shows." },
+      { type: "p", text: "For spider veins and small varicose veins, we offer [sclerotherapy](/aesthetics/sclerotherapy). Dr. Mehta uses a very fine needle to inject a solution into the vein, which causes it to close and gradually fade from view. A session usually takes 10 to 30 minutes, and some people need more than one." },
+      { type: "p", text: "For larger varicose veins, we offer several minimally invasive, in-office [varicose vein treatments](/aesthetics/varicose-veins):" },
+      { type: "ul", items: [
+        "Varithena, an injectable foam used for varicose veins",
+        "Radiofrequency ablation (RFA), which uses heat to close the vein",
+        "VenaSeal, which uses a medical adhesive to seal the diseased vein closed",
+        "Ambulatory phlebectomy, which removes surface varicose veins through tiny punctures in the skin",
+      ] },
+      { type: "p", text: "In each case, blood is rerouted to nearby healthy veins. Most patients return to normal daily activities the same day, and Dr. Mehta will give you specific aftercare instructions for your procedure." },
+      { type: "h2", text: "Not sure which one you have?" },
+      { type: "p", text: "You don\u2019t have to figure it out on your own. Whether your veins are mostly a cosmetic concern or are making your legs feel heavy and tired, an evaluation can give you a clear answer and a plan that fits you. To ask about a vein consultation with Dr. Mehta at our Scottsdale office, [contact Oasis Vein & Vitality](/contact) or call (480) 720-7044." },
+    ],
+  },
+  {
+    slug: "how-to-measure-blood-pressure-at-home",
+    title: "How to Measure Blood Pressure at Home (and Make the Numbers Useful)",
+    excerpt:
+      "A single high reading doesn\u2019t tell the whole story. How to choose a cuff, take readings you can compare, and bring your clinician a log that shows the pattern.",
+    category: "Cardiovascular",
+    date: "December 2026",
+    author: "Dr. Steven Mehta",
+    readTime: "3 min read",
+    cover: {
+      src: "/heart-monitoring-preventive-cardiology-scottsdale.webp",
+      alt: "Heart monitoring for preventive cardiology in Scottsdale",
+    },
+    body: [
+      { type: "p", text: "You check your blood pressure after a hurried morning and get a higher number than you expected. Later, it\u2019s lower. Which reading should you bring to your next appointment? Both, with a note about how and when you took them. A series of readings taken the same way can help your clinician see a pattern that a single office visit might miss." },
+      { type: "h2", text: "Start with the right cuff" },
+      { type: "p", text: "Choose a validated automatic upper-arm monitor with a cuff that fits the circumference of your arm. Wrist and finger monitors generally give less reliable readings. Bring your monitor to a visit so your care team can check your technique and compare it with their equipment." },
+      { type: "h2", text: "Make each reading comparable" },
+      { type: "ol", items: [
+        "Wait at least 30 minutes after exercise, caffeine or smoking. Empty your bladder first.",
+        "Sit quietly for at least five minutes with your back supported, feet flat and legs uncrossed.",
+        "Put the cuff on your bare upper arm and rest your arm on a table so the cuff sits at heart level. Stay quiet and still while the monitor runs.",
+        "Take two readings, one minute apart. Write down both, along with the date and time. Follow your clinician\u2019s advice about when and how often to measure.",
+      ] },
+      { type: "h2", text: "Bring a log, not just your highest reading" },
+      { type: "p", text: "A paper notebook or your monitor\u2019s memory is enough. Show your clinician your typical readings as well as the outliers. If something was different that day, such as a missed medication dose, note it. Ask what range is appropriate for you and when they want you to call. Don\u2019t change or stop a prescribed medicine based on your home readings without speaking to your clinician." },
+      { type: "note", text: "If your blood pressure is above 180 systolic or above 120 diastolic and you have symptoms such as chest pain, shortness of breath, weakness, vision changes or trouble speaking, **call 911**. Don\u2019t wait for another reading. If you have no symptoms, wait at least one minute and check again. If either number is still above that threshold, contact a healthcare professional immediately." },
+      { type: "p", text: "For a routine conversation about blood pressure and longer-term heart health, [contact Oasis Vein & Vitality](/contact) to inquire about care with Dr. Steven Mehta in Scottsdale or Prescott." },
+      { type: "p", text: "Clinical references: [American Heart Association: Home Blood Pressure Monitoring](https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/monitoring-your-blood-pressure-at-home) and [CDC: Measuring Your Blood Pressure](https://www.cdc.gov/high-blood-pressure/measure/index.html)." },
+    ],
+  },
+];
+
+export const categories: string[] = ["All", ...Array.from(new Set(posts.map((p) => p.category)))];
+
+export function getPost(slug: string) {
+  return posts.find((p) => p.slug === slug);
+}
+
+// Not published: drafts and placeholders kept for later. They are not routed or listed.
+export const unpublishedPosts = [
+
   {
     slug: "why-your-longevity-doctor-should-be-a-cardiologist",
     title: "Why Your Longevity Doctor Should Be a Cardiologist",
@@ -75,9 +176,5 @@ export const posts: BlogPost[] = [
     body: [
       { type: "p", text: "A short post placeholder for the SEO index — full article forthcoming." },
     ],
-  },
+  }
 ];
-
-export function getPost(slug: string) {
-  return posts.find((p) => p.slug === slug);
-}

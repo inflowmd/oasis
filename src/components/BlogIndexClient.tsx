@@ -5,23 +5,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { categories, posts } from "@/lib/blog";
 
-const POST_IMAGES: Record<string, { src: string; alt: string }> = {
-  "why-your-longevity-doctor-should-be-a-cardiologist": {
-    src: "/cardiovascular-heart-health-longevity-medicine.webp",
-    alt: "Cardiovascular heart health longevity medicine",
-  },
-  "what-your-coronary-calcium-score-actually-means": {
-    src: "/heart-monitoring-preventive-cardiology-scottsdale.webp",
-    alt: "Heart monitoring preventive cardiology Scottsdale",
-  },
-  "apob-vs-ldl-what-cardiologists-actually-measure": {
-    src: "/physician-reviewing-patient-data-longevity-program.webp",
-    alt: "Physician reviewing patient data longevity program",
-  },
-};
-
 export default function BlogIndexClient() {
-  const [active, setActive] = useState<(typeof categories)[number]>("All");
+  const [active, setActive] = useState<string>("All");
   const visible = active === "All" ? posts : posts.filter((p) => p.category === active);
 
   return (
@@ -68,7 +53,7 @@ export default function BlogIndexClient() {
         style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 28 }}
       >
         {visible.map((p) => {
-          const cover = POST_IMAGES[p.slug];
+          const cover = p.cover;
           return (
           <Link
             key={p.slug}

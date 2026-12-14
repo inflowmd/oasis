@@ -56,7 +56,7 @@ const navItems: NavItem[] = [
       { label: "Hand Rejuvenation", href: "/aesthetics/hand-rejuvenation" },
     ],
   },
-  // { label: "Blog", href: "/blog" }, // hidden until blog content is ready
+  { label: "Blog", href: "/blog" },
 ];
 
 const DARK_HERO_PATHS = [

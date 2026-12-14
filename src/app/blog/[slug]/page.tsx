@@ -5,6 +5,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import RichText from "@/components/RichText";
 import { posts, getPost } from "@/lib/blog";
 
 type Params = { slug: string };
@@ -103,7 +104,7 @@ export default async function BlogPostPage({
         </div>
       </article>
 
-      {/* FEATURED IMAGE PLACEHOLDER */}
+      {/* FEATURED IMAGE */}
       <div style={{ background: "var(--ow)", paddingBottom: 40 }}>
         <div className="mx-sm" style={{ maxWidth: 1240 }}>
           <div
@@ -116,8 +117,8 @@ export default async function BlogPostPage({
             }}
           >
             <Image
-              src="/cardiovascular-heart-health-longevity-medicine.webp"
-              alt="Cardiovascular heart health longevity medicine"
+              src={post.cover.src}
+              alt={post.cover.alt}
               fill
               priority
               sizes="(max-width: 1280px) 100vw, 1200px"
@@ -167,6 +168,47 @@ export default async function BlogPostPage({
                 </h3>
               );
             }
+            if (b.type === "ul" || b.type === "ol") {
+              const ListTag = b.type;
+              return (
+                <ListTag
+                  key={i}
+                  style={{
+                    fontSize: 18,
+                    lineHeight: 1.75,
+                    color: "var(--tm)",
+                    margin: "0 0 22px",
+                    paddingLeft: 26,
+                    listStyle: b.type === "ul" ? "disc" : "decimal",
+                  }}
+                >
+                  {b.items.map((it, j) => (
+                    <li key={j} style={{ marginBottom: 8, paddingLeft: 4 }}>
+                      <RichText text={it} />
+                    </li>
+                  ))}
+                </ListTag>
+              );
+            }
+            if (b.type === "note") {
+              return (
+                <p
+                  key={i}
+                  style={{
+                    fontSize: 17,
+                    lineHeight: 1.7,
+                    color: "var(--tm)",
+                    background: "var(--gold-pale)",
+                    borderLeft: "3px solid var(--gold)",
+                    borderRadius: 10,
+                    padding: "16px 20px",
+                    margin: "8px 0 26px",
+                  }}
+                >
+                  <RichText text={b.text} />
+                </p>
+              );
+            }
             if (b.type === "pull") {
               return (
                 <blockquote
@@ -196,7 +238,7 @@ export default async function BlogPostPage({
                   marginBottom: 18,
                 }}
               >
-                {b.text}
+                <RichText text={"text" in b ? b.text : ""} />
               </p>
             );
           })}
